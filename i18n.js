@@ -55,6 +55,7 @@
     "Shipping": "物流说明",
     "Privacy": "隐私政策",
     "Shipping & Policies": "物流与条款",
+    "Get Custom Quote →": "获取定制报价 →",
     "Get Quote": "获取报价",
     "Get Bulk Quote": "获取大货报价",
     "Cart": "购物袋",
@@ -66,7 +67,7 @@
 
     // Hero
     "★ Direct Print Floor · Built for Brands": "★ 源头直印车间 · 专为品牌打造",
-    "Crinkly. Tough.": "挺括有型，耐撕防水。",
+    "Crinkly. Tough.": "挺括 · 耐撕防水",
     "Direct.": "直供。",
     "Retail-grade": "零售级品质",
     "DuPont™ Tyvek® tote bags": "DuPont™ Tyvek® 杜邦纸手提袋",
