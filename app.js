@@ -140,7 +140,7 @@
     $("#res-spec").textContent = `${localizeSize(state.size)} · ${localizePrint(state.print)}`;
     $("#res-qty").textContent = isZh() ? `${state.qty.toLocaleString("en-US")} 个` : `${state.qty.toLocaleString("en-US")} pcs`;
     $("#res-lead").textContent = localizeLead(q.tier.lead);
-    $("#res-savings").textContent = q.savings > 0 ? `-${money(q.savings)}` : "$0.00";
+    $("#res-savings").textContent = q.savings > 0 ? (isZh() ? `省 ${money(q.savings)}` : `Save ${money(q.savings)}`) : "$0.00";
     $("#res-total").textContent = money(q.total);
     $("#tier-badge").textContent = isZh() ? `档位：${localizeTier(q.tier.label)}` : `Tier: ${q.tier.label}`;
     $("#calc-save-pct").textContent = q.savePct > 0 ? (isZh() ? `省 ${q.savePct}%` : `SAVE ${q.savePct}%`) : (isZh() ? "样品价" : "SAMPLE RATE");
@@ -419,6 +419,10 @@
     });
   });
 
+  function mapProductSelect(id) {
+    return id === "tyvek" ? "Tyvek Tote Bag" : id === "pvc" ? "PVC Cosmetic Bag" : "Canvas Drawstring Pouch";
+  }
+
   function buildCartSummary() {
     let total = 0;
     const lines = state.cart.map((i) => {
@@ -428,7 +432,13 @@
       total += lineTotal;
       return `${p.name} (${SIZE_LABEL[i.size]}, ${PRINT_LABEL[i.print]}) × ${i.qty} @ ${money(unit)}/pc = ${money(lineTotal)}`;
     });
-    return { lines: lines.join("; "), total: money(total), totalQty: state.cart.reduce((s, i) => s + i.qty, 0) };
+    const firstProduct = state.cart.length === 1 ? mapProductSelect(state.cart[0].productId) : "";
+    return {
+      lines: lines.join("; "),
+      total: money(total),
+      totalQty: state.cart.reduce((s, i) => s + i.qty, 0),
+      firstProduct
+    };
   }
 
   $("#btn-cart-to-rfq").addEventListener("click", () => {
@@ -438,6 +448,7 @@
     }
     const summary = buildCartSummary();
     openModal("rfq", {
+      product: summary.firstProduct || undefined,
       qty: summary.totalQty,
       notes: `Cart items for bulk RFQ:\n${summary.lines}\nEstimated Total: ${summary.total}`
     });
@@ -450,6 +461,7 @@
     }
     const summary = buildCartSummary();
     openModal("rfq", {
+      product: summary.firstProduct || undefined,
       qty: summary.totalQty,
       notes: `ORDER / PAYMENT LINK REQUEST:\n${summary.lines}\nEstimated Subtotal: ${summary.total}\nPlease send a Stripe / PayPal payment link and final shipping quote.`
     });
@@ -529,6 +541,29 @@
     const prevBtnText = submitBtn.textContent;
     const fileNote = state.artworkFile ? ` Attached artwork: <strong>${state.artworkFile.name}</strong>.` : "";
     const ok = $("#modal-success");
+
+    // Save inquiry record to inbox (localStorage preview + cloud KV if Worker API active)
+    const inqRecord = {
+      reference: ref,
+      name,
+      contact,
+      product,
+      quantity: qty,
+      notes,
+      artworkName: state.artworkFile ? state.artworkFile.name : "",
+      status: "待跟进",
+      time: new Date().toISOString().slice(0, 16).replace("T", " ")
+    };
+    try {
+      const prev = JSON.parse(localStorage.getItem("bagdrop_inquiries_v1") || "[]");
+      prev.unshift(inqRecord);
+      localStorage.setItem("bagdrop_inquiries_v1", JSON.stringify(prev.slice(0, 200)));
+    } catch {}
+    fetch("/api/inquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(inqRecord)
+    }).catch(() => {});
 
     if (CFG.formEndpoint && /^https?:\/\//i.test(CFG.formEndpoint)) {
       submitBtn.disabled = true;

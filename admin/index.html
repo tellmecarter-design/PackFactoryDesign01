@@ -3,15 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>可视化内容管理后台 — BAGDROP. CMS</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>商家管理后台 — BAGDROP.</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
   <style>
-    .admin-wrap { max-width: 1080px; margin: 0 auto; padding: 28px 18px 80px; }
-    .admin-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 22px; }
+    .admin-wrap { max-width: 1120px; margin: 0 auto; padding: 26px 16px 80px; }
+    .login-screen {
+      max-width: 420px; margin: 72px auto; padding: 28px;
+      background: #fff; border: 2.5px solid #111; box-shadow: 7px 7px 0 #111;
+    }
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 22px; }
     .admin-panel { display: none; }
     .admin-panel.active { display: block; }
     .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -19,106 +24,151 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 12px; padding: 14px; background: #fff; border: 2px solid #111; box-shadow: 3px 3px 0 #111;
     }
-    .admin-note {
-      background: #FFE600; border: 2.5px solid #111; box-shadow: 4px 4px 0 #111;
-      padding: 14px 16px; font-size: 0.85rem; font-weight: 700; margin-bottom: 20px;
+    .inq-card {
+      padding: 16px; background: #fff; border: 2px solid #111; box-shadow: 3px 3px 0 #111;
+      display: flex; flex-direction: column; gap: 8px;
     }
+    .status-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 11px 14px; border: 2.5px solid #111; font-size: 0.84rem;
+      font-weight: 700; margin-bottom: 18px; background: #FEF3C7;
+    }
+    .status-bar.cloud { background: #DCFCE7; }
+    .cover-preview {
+      width: 100%; max-width: 240px; aspect-ratio: 16/10; object-fit: cover;
+      border: 2px solid #111; background: #FAF7EE; display: none; margin-top: 8px;
+    }
+    .cover-preview.show { display: block; }
     @media (max-width: 820px) { .price-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="../index.html" class="brand-logo font-display">BAGDROP. <span style="font-size:0.7rem; margin-left:6px;">CMS</span></a>
-      <div class="header-actions">
-        <a href="../index.html?lang=zh" class="brut-btn brut-btn-sm">前台中文 ↗</a>
-        <a href="../news.html" class="brut-btn brut-btn-sm brut-btn-cobalt">查看 News ↗</a>
+      <a href="../index.html" class="brand-logo font-display">BAGDROP. <span style="font-size:0.7rem; margin-left:6px;">管理后台</span></a>
+      <div class="header-actions" id="admin-header-actions" style="display:none;">
+        <a href="../index.html?lang=zh" class="brut-btn brut-btn-sm">查看前台 ↗</a>
+        <button class="brut-btn brut-btn-sm" id="btn-logout">退出登录</button>
       </div>
     </div>
   </header>
 
-  <main class="admin-wrap">
-    <span class="sticker sticker-ink">客户可视化小后台 · 零代码操作</span>
-    <h1 class="section-title font-display" style="margin-top:10px;">改价格、改资料、发 News 文章</h1>
-
-    <div class="admin-note">
-      💡 <strong>演示说明：</strong>点「保存并在前台即时预览」会直接写入当前浏览器，立刻切回首页或 <code>/news</code> 就能看到新价格与新文章！点「导出 JSON」即可下载 <code>site.json</code> / <code>news.json</code> 同步到 GitHub 全网发布（正式交付给客户时，接上同目录的 <code>admin/config.yml</code> 即可实现一键云端发布）。
+  <!-- Login Gate -->
+  <section id="login-view" class="container">
+    <div class="login-screen">
+      <span class="sticker sticker-ink" style="margin-bottom:12px;">商家安全登录</span>
+      <h1 class="font-display" style="margin:0 0 8px; font-size:1.65rem;">进入店铺管理后台</h1>
+      <p style="margin:0 0 18px; font-size:0.86rem; color:var(--ink-soft); font-weight:500;">
+        管理客户询盘、产品出厂阶梯价、新闻案例与联系方式。
+      </p>
+      <form id="login-form" style="display:flex; flex-direction:column; gap:12px;">
+        <div>
+          <label class="field-label" for="login-pass">管理员密码</label>
+          <input class="input" id="login-pass" type="password" required placeholder="请输入后台管理密码" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="brut-btn brut-btn-dark" style="width:100%;">安全登录后台 →</button>
+        <div id="login-error" style="display:none; color:#DC2626; font-size:0.82rem; font-weight:800;"></div>
+        <div style="font-size:0.74rem; color:var(--ink-soft); border-top:1.5px dashed rgba(17,17,17,0.2); padding-top:10px;">
+          提示：未绑定云端鉴权前，演示口令为 <code>admin2026</code>；正式交付上线时由管理员在云端环境变量设定独立强密码。
+        </div>
+      </form>
     </div>
+  </section>
+
+  <!-- Authenticated Admin Workspace -->
+  <main class="admin-wrap" id="admin-view" style="display:none;">
+    <div class="status-bar" id="storage-status">
+      <span id="status-text">⏳ 正在检测云端连接状态...</span>
+      <span id="inq-badge-top" class="sticker sticker-ink">待跟进询盘：0</span>
+    </div>
+
+    <h1 class="section-title font-display" style="margin:0;">店铺运营与询盘中心</h1>
 
     <div class="admin-tabs">
-      <button class="brut-btn brut-btn-sm brut-btn-dark" data-admin-tab="prices">① 全站信息 &amp; 阶梯价格</button>
-      <button class="brut-btn brut-btn-sm" data-admin-tab="news">② News 新闻/案例发布器</button>
+      <button class="brut-btn brut-btn-sm brut-btn-dark" data-admin-tab="inbox">📥 客户询盘收件箱</button>
+      <button class="brut-btn brut-btn-sm" data-admin-tab="prices">💰 价格与联系方式</button>
+      <button class="brut-btn brut-btn-sm" data-admin-tab="news">📰 发布/编辑 News</button>
     </div>
 
-    <!-- Panel 1: Site & Prices -->
-    <section class="admin-panel active" id="panel-prices">
-      <div class="brut-box" style="padding:22px; margin-bottom:20px;">
-        <h2 class="font-display" style="margin:0 0 14px; font-size:1.25rem;">基础品牌信息</h2>
-        <div class="form-grid-2">
-          <div>
-            <label class="field-label" for="s-brand">品牌名称</label>
-            <input class="input" id="s-brand" />
-          </div>
-          <div>
-            <label class="field-label" for="s-email">接单邮箱</label>
-            <input class="input" id="s-email" />
-          </div>
-          <div>
-            <label class="field-label" for="s-wa">WhatsApp 号码（纯数字带区号）</label>
-            <input class="input" id="s-wa" />
-          </div>
-          <div>
-            <label class="field-label" for="s-notice">顶部滚动标语</label>
-            <input class="input" id="s-notice" />
-          </div>
-        </div>
+    <!-- Tab 1: Inquiries Inbox -->
+    <section class="admin-panel active" id="panel-inbox">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+        <p style="margin:0; font-size:0.88rem; color:var(--ink-soft); font-weight:600;">
+          客户在前台提交的询盘、数量、备注与图稿信息会汇总在这里，方便你直接跟进报价。
+        </p>
+        <button class="brut-btn brut-btn-sm" id="btn-refresh-inbox">刷新列表</button>
       </div>
-
-      <div class="price-grid" id="price-editors"></div>
-
-      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
-        <button class="brut-btn brut-btn-yellow" id="btn-save-site">💾 保存并在前台即时预览</button>
-        <button class="brut-btn brut-btn-cobalt" id="btn-export-site">⬇ 导出 site.json</button>
-        <button class="brut-btn" id="btn-reset-site">恢复默认出厂价</button>
-      </div>
+      <div id="inbox-list" style="display:flex; flex-direction:column; gap:12px;"></div>
     </section>
 
-    <!-- Panel 2: News Manager -->
+    <!-- Tab 2: Site & Prices -->
+    <section class="admin-panel" id="panel-prices">
+      <form id="site-form">
+        <div class="brut-box" style="padding:20px; margin-bottom:18px;">
+          <h2 class="font-display" style="margin:0 0 14px; font-size:1.2rem;">基础联系信息</h2>
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="s-brand">品牌名称 *</label>
+              <input class="input" id="s-brand" required />
+            </div>
+            <div>
+              <label class="field-label" for="s-email">接单邮箱 *</label>
+              <input class="input" id="s-email" type="email" required />
+            </div>
+            <div>
+              <label class="field-label" for="s-wa">WhatsApp 号码（带区号纯数字）*</label>
+              <input class="input" id="s-wa" required pattern="[0-9]{6,18}" placeholder="8613800000000" />
+            </div>
+            <div>
+              <label class="field-label" for="s-notice">顶部标语</label>
+              <input class="input" id="s-notice" />
+            </div>
+          </div>
+        </div>
+
+        <div class="price-grid" id="price-editors"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
+          <button type="submit" class="brut-btn brut-btn-yellow">保存价格与联系信息</button>
+          <button type="button" class="brut-btn" id="btn-reset-site">恢复默认价格</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Tab 3: News Manager (Upload local image + Edit existing articles) -->
     <section class="admin-panel" id="panel-news">
-      <div class="brut-box" style="padding:22px; margin-bottom:22px;">
-        <h2 class="font-display" style="margin:0 0 14px; font-size:1.25rem;" id="news-form-title">发布新文章 / 出货案例（自动生成独立阅读页）</h2>
+      <form id="news-form" class="brut-box" style="padding:20px; margin-bottom:22px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
+          <h2 class="font-display" style="margin:0; font-size:1.2rem;" id="news-form-title">发布新文章 / 出货案例</h2>
+          <button type="button" class="brut-btn brut-btn-sm" id="btn-cancel-edit" style="display:none;">取消编辑</button>
+        </div>
+
+        <input type="hidden" id="n-edit-index" value="-1" />
         <div class="form-grid-2" style="margin-bottom:10px;">
           <div>
             <label class="field-label" for="n-title-zh">中文标题 *</label>
-            <input class="input" id="n-title-zh" placeholder="例如：2026 广交会新品杜邦纸袋参展预告" />
+            <input class="input" id="n-title-zh" required placeholder="例如：今日发出 5,000 个杜邦纸手提袋往英国" />
           </div>
           <div>
-            <label class="field-label" for="n-title-en">英文标题 *</label>
-            <input class="input" id="n-title-en" placeholder="e.g., Visit Us at Canton Fair 2026" />
+            <label class="field-label" for="n-title-en">英文标题（海外搜索展示）*</label>
+            <input class="input" id="n-title-en" required placeholder="e.g., 5,000 Tyvek Totes Shipped to UK" />
           </div>
           <div>
             <label class="field-label" for="n-cat-zh">中文分类</label>
-            <input class="input" id="n-cat-zh" value="工厂动态" />
+            <input class="input" id="n-cat-zh" value="出货案例" />
           </div>
           <div>
             <label class="field-label" for="n-cat-en">英文分类</label>
-            <input class="input" id="n-cat-en" value="Factory News" />
+            <input class="input" id="n-cat-en" value="Case Study" />
           </div>
           <div>
             <label class="field-label" for="n-date">发布日期</label>
             <input class="input" id="n-date" type="date" />
           </div>
           <div>
-            <label class="field-label" for="n-img">封面图</label>
-            <select class="select" id="n-img">
-              <option value="assets/factory-floor.jpg">车间实拍图 (factory-floor.jpg)</option>
-              <option value="assets/tyvek-tote.jpg">杜邦纸手提袋 (tyvek-tote.jpg)</option>
-              <option value="assets/pvc-bag.jpg">透明 PVC 化妆包 (pvc-bag.jpg)</option>
-              <option value="assets/canvas-pouch.jpg">帆布束口袋 (canvas-pouch.jpg)</option>
-              <option value="assets/print-silkscreen.jpg">丝印微距图 (print-silkscreen.jpg)</option>
-              <option value="assets/print-uv.jpg">全彩 UV 微距 (print-uv.jpg)</option>
-              <option value="assets/print-foil.jpg">烫金微距图 (print-foil.jpg)</option>
-            </select>
+            <label class="field-label" for="n-upload">上传实拍封面图（支持手机拍照）</label>
+            <input class="input" id="n-upload" type="file" accept="image/*" />
+            <img id="n-cover-preview" class="cover-preview" alt="封面图预览" />
           </div>
         </div>
         <div class="form-grid-2" style="margin-bottom:10px;">
@@ -128,7 +178,7 @@
           </div>
           <div>
             <label class="field-label" for="n-sum-en">英文摘要</label>
-            <input class="input" id="n-sum-en" placeholder="Short summary for Google & card..." />
+            <input class="input" id="n-sum-en" placeholder="Short summary shown on cards..." />
           </div>
         </div>
         <div class="form-grid-2" style="margin-bottom:14px;">
@@ -142,11 +192,10 @@
           </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <button class="brut-btn brut-btn-yellow" id="btn-add-post">+ 添加并立即在前台显示</button>
-          <button class="brut-btn brut-btn-cobalt" id="btn-export-news">⬇ 导出 news.json</button>
-          <button class="brut-btn" id="btn-reset-news">恢复默认文章</button>
+          <button type="submit" class="brut-btn brut-btn-yellow" id="btn-submit-news">发布新文章</button>
+          <button type="button" class="brut-btn" id="btn-reset-news">恢复默认文章</button>
         </div>
-      </div>
+      </form>
 
       <h3 class="font-display" style="margin:0 0 12px;">已发布文章列表</h3>
       <div id="news-admin-list" style="display:flex; flex-direction:column; gap:12px;"></div>
@@ -158,8 +207,14 @@
   <script>
     const SITE_KEY = "bagdrop_site_override_v1";
     const NEWS_KEY = "bagdrop_news_override_v1";
+    const INQ_KEY = "bagdrop_inquiries_v1";
+    const SESSION_KEY = "bagdrop_admin_auth_v1";
+
+    let cloudMode = false;
     let siteData = null;
     let newsData = [];
+    let inquiries = [];
+    let uploadedCover = "";
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -168,14 +223,84 @@
       setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    function downloadJson(filename, obj) {
-      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(a.href);
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
+
+    // Check if Cloudflare Worker API is active
+    async function detectCloud() {
+      try {
+        const res = await fetch("/api/health", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.cloud) {
+            cloudMode = true;
+            return true;
+          }
+        }
+      } catch {}
+      cloudMode = false;
+      return false;
+    }
+
+    function updateStatusBar() {
+      const bar = document.getElementById("storage-status");
+      const text = document.getElementById("status-text");
+      if (cloudMode) {
+        bar.classList.add("cloud");
+        text.textContent = "✅ 已连接云端数据库：所有修改保存后立即全网生效。";
+      } else {
+        bar.classList.remove("cloud");
+        text.textContent = "⚠️ 当前为本地预览模式（仅本机浏览器可见）。上线交付客户前绑定云端存储后即可全网同步。";
+      }
+      const pending = inquiries.filter((i) => (i.status || "待跟进") === "待跟进").length;
+      document.getElementById("inq-badge-top").textContent = `待跟进询盘：${pending}`;
+    }
+
+    function enterAdmin() {
+      document.getElementById("login-view").style.display = "none";
+      document.getElementById("admin-view").style.display = "block";
+      document.getElementById("admin-header-actions").style.display = "flex";
+      initData();
+    }
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pass = document.getElementById("login-pass").value;
+      const errEl = document.getElementById("login-error");
+      errEl.style.display = "none";
+
+      await detectCloud();
+      if (cloudMode) {
+        const r = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: pass })
+        });
+        if (!r.ok) {
+          errEl.textContent = "密码不正确，请重试。";
+          errEl.style.display = "block";
+          return;
+        }
+        sessionStorage.setItem(SESSION_KEY, "1");
+        enterAdmin();
+        return;
+      }
+
+      if (pass === "admin2026") {
+        sessionStorage.setItem(SESSION_KEY, "1");
+        enterAdmin();
+      } else {
+        errEl.textContent = "密码不正确（演示环境口令：admin2026）。";
+        errEl.style.display = "block";
+      }
+    });
+
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      if (cloudMode) await fetch("/api/logout", { method: "POST" }).catch(() => {});
+      location.reload();
+    });
 
     // Tabs
     document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
@@ -187,79 +312,205 @@
       });
     });
 
-    async function init() {
+    async function initData() {
+      await detectCloud();
       document.getElementById("n-date").value = new Date().toISOString().slice(0, 10);
 
-      // Load site config
-      const savedSite = localStorage.getItem(SITE_KEY);
-      if (savedSite) {
-        siteData = JSON.parse(savedSite);
-      } else {
-        const r = await fetch("../data/site.json?v=2", { cache: "no-cache" });
-        siteData = await r.json();
+      // Load Site
+      if (cloudMode) {
+        const r = await fetch("/api/site", { cache: "no-store" });
+        if (r.ok) siteData = await r.json();
+      }
+      if (!siteData) {
+        const saved = localStorage.getItem(SITE_KEY);
+        if (saved) siteData = JSON.parse(saved);
+        else siteData = await (await fetch("../data/site.json?v=2", { cache: "no-cache" })).json();
       }
       renderSiteForm();
 
-      // Load news list
-      const savedNews = localStorage.getItem(NEWS_KEY);
-      if (savedNews) {
-        newsData = JSON.parse(savedNews);
-      } else {
-        const r = await fetch("../data/news.json?v=2", { cache: "no-cache" });
-        newsData = await r.json();
+      // Load News
+      if (cloudMode) {
+        const r = await fetch("/api/news", { cache: "no-store" });
+        if (r.ok) newsData = await r.json();
+      }
+      if (!newsData.length) {
+        const saved = localStorage.getItem(NEWS_KEY);
+        if (saved) newsData = JSON.parse(saved);
+        else newsData = await (await fetch("../data/news.json?v=2", { cache: "no-cache" })).json();
       }
       renderNewsList();
+
+      // Load Inquiries
+      await loadInquiries();
+      updateStatusBar();
     }
+
+    async function loadInquiries() {
+      if (cloudMode) {
+        const r = await fetch("/api/inquiries", { cache: "no-store" });
+        if (r.ok) {
+          inquiries = await r.json();
+          renderInbox();
+          return;
+        }
+      }
+      try {
+        inquiries = JSON.parse(localStorage.getItem(INQ_KEY) || "[]");
+      } catch {
+        inquiries = [];
+      }
+      renderInbox();
+    }
+
+    function renderInbox() {
+      const box = document.getElementById("inbox-list");
+      updateStatusBar();
+      if (!inquiries.length) {
+        box.innerHTML = `<div class="brut-box" style="padding:28px; text-align:center; color:var(--ink-soft); font-weight:700;">
+          暂无客户询盘记录。去前台提交一条测试询盘后，点右上角「刷新列表」即可在此查看！
+        </div>`;
+        return;
+      }
+      box.innerHTML = inquiries.map((q, idx) => {
+        const st = q.status || "待跟进";
+        const badgeCls = st === "已成交" ? "sticker-cobalt" : st === "已报价" ? "sticker-yellow" : "sticker-red";
+        return `
+          <div class="inq-card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <span class="sticker ${badgeCls}">${escapeHtml(st)}</span>
+                <strong>#${escapeHtml(q.reference || "INQ")}</strong>
+                <span style="font-size:0.78rem; color:var(--ink-soft);">${escapeHtml(q.time || "")}</span>
+              </div>
+              <select class="select" style="width:auto; padding:5px 10px; font-size:0.78rem;" data-inq-status="${idx}">
+                <option ${st === "待跟进" ? "selected" : ""}>待跟进</option>
+                <option ${st === "已报价" ? "selected" : ""}>已报价</option>
+                <option ${st === "已成交" ? "selected" : ""}>已成交</option>
+              </select>
+            </div>
+            <div style="font-size:0.88rem; font-weight:700;">
+              客户：${escapeHtml(q.name)} ｜ 联系：${escapeHtml(q.contact)} ｜ 产品：${escapeHtml(q.product)} × ${escapeHtml(q.quantity)}
+            </div>
+            ${q.artworkName ? `<div style="font-size:0.82rem; font-weight:700; color:var(--cobalt);">📎 附件图稿：${escapeHtml(q.artworkName)}</div>` : ""}
+            ${q.notes ? `<div style="font-size:0.84rem; color:var(--ink-soft); white-space:pre-line; background:var(--bg-paper); padding:10px; border:1.5px solid var(--ink);">${escapeHtml(q.notes)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      box.querySelectorAll("[data-inq-status]").forEach((sel) => {
+        sel.addEventListener("change", async () => {
+          const i = Number(sel.dataset.inqStatus);
+          inquiries[i].status = sel.value;
+          if (cloudMode) {
+            await fetch("/api/inquiries", {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(inquiries)
+            }).catch(() => {});
+          } else {
+            localStorage.setItem(INQ_KEY, JSON.stringify(inquiries));
+          }
+          renderInbox();
+          showToast("已更新询盘跟进状态");
+        });
+      });
+    }
+
+    document.getElementById("btn-refresh-inbox").addEventListener("click", loadInquiries);
 
     function renderSiteForm() {
       document.getElementById("s-brand").value = siteData.brandName || "";
       document.getElementById("s-email").value = siteData.email || "";
       document.getElementById("s-wa").value = siteData.whatsappNumber || "";
       document.getElementById("s-notice").value = siteData.heroNotice || "";
-
       const grid = document.getElementById("price-editors");
       grid.innerHTML = Object.entries(siteData.prices).map(([key, p]) => `
         <div class="brut-box" style="padding:18px;">
-          <div class="sticker sticker-yellow" style="margin-bottom:10px;">${p.nameZh || p.name}</div>
+          <div class="sticker sticker-yellow" style="margin-bottom:10px;">${escapeHtml(p.nameZh || p.name)}</div>
           <div style="display:grid; gap:8px;">
-            <label class="field-label">1–99 样品价 ($) <input class="input" type="number" step="0.01" data-pk="${key}" data-pf="tier1" value="${p.tier1}" /></label>
-            <label class="field-label">100+ 单价 ($) <input class="input" type="number" step="0.01" data-pk="${key}" data-pf="tier100" value="${p.tier100}" /></label>
-            <label class="field-label">500+ 单价 ($) <input class="input" type="number" step="0.01" data-pk="${key}" data-pf="tier500" value="${p.tier500}" /></label>
-            <label class="field-label">1,000+ 单价 ($) <input class="input" type="number" step="0.01" data-pk="${key}" data-pf="tier1000" value="${p.tier1000}" /></label>
+            <label class="field-label">1–99 样品价 ($) <input class="input" type="number" min="0.01" step="0.01" required data-pk="${key}" data-pf="tier1" value="${p.tier1}" /></label>
+            <label class="field-label">100+ 单价 ($) <input class="input" type="number" min="0.01" step="0.01" required data-pk="${key}" data-pf="tier100" value="${p.tier100}" /></label>
+            <label class="field-label">500+ 单价 ($) <input class="input" type="number" min="0.01" step="0.01" required data-pk="${key}" data-pf="tier500" value="${p.tier500}" /></label>
+            <label class="field-label">1,000+ 单价 ($) <input class="input" type="number" min="0.01" step="0.01" required data-pk="${key}" data-pf="tier1000" value="${p.tier1000}" /></label>
           </div>
         </div>
       `).join("");
     }
 
-    function collectSiteForm() {
-      siteData.brandName = document.getElementById("s-brand").value.trim() || "BAGDROP.";
+    document.getElementById("site-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      siteData.brandName = document.getElementById("s-brand").value.trim();
       siteData.email = document.getElementById("s-email").value.trim();
       siteData.whatsappNumber = document.getElementById("s-wa").value.trim();
       siteData.heroNotice = document.getElementById("s-notice").value.trim();
+      let valid = true;
       document.querySelectorAll("[data-pk]").forEach((inp) => {
-        siteData.prices[inp.dataset.pk][inp.dataset.pf] = parseFloat(inp.value) || 0;
+        const val = parseFloat(inp.value);
+        if (!Number.isFinite(val) || val < 0.01) valid = false;
+        siteData.prices[inp.dataset.pk][inp.dataset.pf] = val;
       });
-    }
+      if (!valid) {
+        showToast("所有单价必须大于 0.01 美元");
+        return;
+      }
 
-    document.getElementById("btn-save-site").addEventListener("click", () => {
-      collectSiteForm();
-      localStorage.setItem(SITE_KEY, JSON.stringify(siteData));
-      showToast("✅ 已保存！现在打开首页算价器即可看到新价格");
-    });
-
-    document.getElementById("btn-export-site").addEventListener("click", () => {
-      collectSiteForm();
-      downloadJson("site.json", siteData);
-      showToast("已导出 site.json");
+      if (cloudMode) {
+        const r = await fetch("/api/site", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(siteData)
+        });
+        showToast(r.ok ? "✅ 已保存到云端，全网客户即时生效！" : "⚠️ 保存失败，请重新登录");
+      } else {
+        localStorage.setItem(SITE_KEY, JSON.stringify(siteData));
+        showToast("已保存在本机预览（绑定云端存储后全网同步）");
+      }
     });
 
     document.getElementById("btn-reset-site").addEventListener("click", async () => {
       localStorage.removeItem(SITE_KEY);
-      const r = await fetch("../data/site.json?v=2", { cache: "no-cache" });
-      siteData = await r.json();
+      siteData = await (await fetch("../data/site.json?v=2", { cache: "no-cache" })).json();
       renderSiteForm();
-      showToast("已恢复默认出厂价格");
+      showToast("已恢复默认价格");
     });
+
+    // Cover image upload (compress via canvas so local/cloud storage stays super light)
+    const uploadInp = document.getElementById("n-upload");
+    const previewImg = document.getElementById("n-cover-preview");
+    uploadInp.addEventListener("change", () => {
+      const file = uploadInp.files && uploadInp.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 960;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadedCover = canvas.toDataURL("image/jpeg", 0.78);
+          previewImg.src = uploadedCover;
+          previewImg.classList.add("show");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function clearNewsForm() {
+      document.getElementById("n-edit-index").value = "-1";
+      document.getElementById("news-form-title").textContent = "发布新文章 / 出货案例";
+      document.getElementById("btn-submit-news").textContent = "发布新文章";
+      document.getElementById("btn-cancel-edit").style.display = "none";
+      document.getElementById("news-form").reset();
+      document.getElementById("n-date").value = new Date().toISOString().slice(0, 10);
+      uploadedCover = "";
+      previewImg.classList.remove("show");
+    }
+
+    document.getElementById("btn-cancel-edit").addEventListener("click", clearNewsForm);
 
     function renderNewsList() {
       const list = document.getElementById("news-admin-list");
@@ -267,76 +518,111 @@
         <div class="post-row">
           <div style="min-width:0; flex:1;">
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <span class="sticker sticker-yellow">${a.categoryZh || a.category}</span>
-              <span style="font-size:0.78rem; font-weight:700; color:var(--ink-soft);">${a.date}</span>
+              <span class="sticker sticker-yellow">${escapeHtml(a.categoryZh || a.category)}</span>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--ink-soft);">${escapeHtml(a.date)}</span>
             </div>
-            <div style="font-weight:800; margin-top:6px;">${a.titleZh || a.title}</div>
-            <div style="font-size:0.78rem; color:var(--ink-soft);">${a.title}</div>
+            <div style="font-weight:800; margin-top:6px;">${escapeHtml(a.titleZh || a.title)}</div>
+            <div style="font-size:0.78rem; color:var(--ink-soft);">${escapeHtml(a.title)}</div>
           </div>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="brut-btn brut-btn-sm brut-btn-yellow" data-edit-post="${idx}">编辑</button>
             <a class="brut-btn brut-btn-sm" href="../post.html?slug=${encodeURIComponent(a.slug)}" target="_blank">预览 ↗</a>
-            <button class="brut-btn brut-btn-sm" style="background:#FEE2E2;" data-del-post="${idx}">删除</button>
+            <button type="button" class="brut-btn brut-btn-sm" style="background:#FEE2E2;" data-del-post="${idx}">删除</button>
           </div>
         </div>
       `).join("");
 
-      list.querySelectorAll("[data-del-post]").forEach((btn) => {
+      list.querySelectorAll("[data-edit-post]").forEach((btn) => {
         btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.editPost);
+          const a = newsData[idx];
+          document.getElementById("n-edit-index").value = String(idx);
+          document.getElementById("news-form-title").textContent = "正在编辑文章";
+          document.getElementById("btn-submit-news").textContent = "保存修改";
+          document.getElementById("btn-cancel-edit").style.display = "inline-flex";
+          document.getElementById("n-title-zh").value = a.titleZh || "";
+          document.getElementById("n-title-en").value = a.title || "";
+          document.getElementById("n-cat-zh").value = a.categoryZh || "";
+          document.getElementById("n-cat-en").value = a.category || "";
+          document.getElementById("n-date").value = a.date || "";
+          document.getElementById("n-sum-zh").value = a.summaryZh || "";
+          document.getElementById("n-sum-en").value = a.summary || "";
+          document.getElementById("n-body-zh").value = a.bodyZh || "";
+          document.getElementById("n-body-en").value = a.body || "";
+          uploadedCover = a.image || "";
+          if (uploadedCover) {
+            previewImg.src = uploadedCover.startsWith("data:") || uploadedCover.startsWith("http") ? uploadedCover : "../" + uploadedCover;
+            previewImg.classList.add("show");
+          }
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      list.querySelectorAll("[data-del-post]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
           newsData.splice(Number(btn.dataset.delPost), 1);
-          localStorage.setItem(NEWS_KEY, JSON.stringify(newsData));
+          await saveNewsList();
           renderNewsList();
           showToast("已删除文章");
         });
       });
     }
 
-    document.getElementById("btn-add-post").addEventListener("click", () => {
+    async function saveNewsList() {
+      if (cloudMode) {
+        await fetch("/api/news", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(newsData)
+        });
+      } else {
+        localStorage.setItem(NEWS_KEY, JSON.stringify(newsData));
+      }
+    }
+
+    document.getElementById("news-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const editIdx = Number(document.getElementById("n-edit-index").value);
       const titleZh = document.getElementById("n-title-zh").value.trim();
       const titleEn = document.getElementById("n-title-en").value.trim();
-      if (!titleZh && !titleEn) {
-        showToast("请至少填写中文或英文标题");
-        return;
-      }
-      const slugBase = (titleEn || "post-" + Date.now())
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") || ("post-" + Date.now());
-      const newPost = {
-        slug: slugBase + "-" + Math.floor(100 + Math.random() * 899),
-        category: document.getElementById("n-cat-en").value.trim() || "Factory News",
-        categoryZh: document.getElementById("n-cat-zh").value.trim() || "工厂动态",
-        date: document.getElementById("n-date").value || new Date().toISOString().slice(0, 10),
-        image: document.getElementById("n-img").value,
-        title: titleEn || titleZh,
-        titleZh: titleZh || titleEn,
-        summary: document.getElementById("n-sum-en").value.trim() || titleEn || titleZh,
-        summaryZh: document.getElementById("n-sum-zh").value.trim() || titleZh || titleEn,
-        body: document.getElementById("n-body-en").value.trim() || "Details coming soon.",
-        bodyZh: document.getElementById("n-body-zh").value.trim() || "内容待补充。"
-      };
-      newsData.unshift(newPost);
-      localStorage.setItem(NEWS_KEY, JSON.stringify(newsData));
-      renderNewsList();
-      ["n-title-zh", "n-title-en", "n-sum-zh", "n-sum-en", "n-body-zh", "n-body-en"].forEach((id) => {
-        document.getElementById(id).value = "";
-      });
-      showToast("✅ 发布成功！点「预览」或去前台 /news 查看");
-    });
+      const existing = editIdx >= 0 ? newsData[editIdx] : null;
+      const slug = existing
+        ? existing.slug
+        : ((titleEn.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "post") + "-" + Math.floor(100 + Math.random() * 899));
 
-    document.getElementById("btn-export-news").addEventListener("click", () => {
-      downloadJson("news.json", newsData);
-      showToast("已导出 news.json");
+      const record = {
+        slug,
+        category: document.getElementById("n-cat-en").value.trim() || "Case Study",
+        categoryZh: document.getElementById("n-cat-zh").value.trim() || "出货案例",
+        date: document.getElementById("n-date").value || new Date().toISOString().slice(0, 10),
+        image: uploadedCover || (existing ? existing.image : "assets/factory-floor.jpg"),
+        title: titleEn,
+        titleZh: titleZh,
+        summary: document.getElementById("n-sum-en").value.trim() || titleEn,
+        summaryZh: document.getElementById("n-sum-zh").value.trim() || titleZh,
+        body: document.getElementById("n-body-en").value.trim() || titleEn,
+        bodyZh: document.getElementById("n-body-zh").value.trim() || titleZh
+      };
+
+      if (editIdx >= 0) newsData[editIdx] = record;
+      else newsData.unshift(record);
+
+      await saveNewsList();
+      renderNewsList();
+      clearNewsForm();
+      showToast(editIdx >= 0 ? "✅ 文章已更新" : "✅ 新文章已发布");
     });
 
     document.getElementById("btn-reset-news").addEventListener("click", async () => {
       localStorage.removeItem(NEWS_KEY);
-      const r = await fetch("../data/news.json?v=2", { cache: "no-cache" });
-      newsData = await r.json();
+      newsData = await (await fetch("../data/news.json?v=2", { cache: "no-cache" })).json();
       renderNewsList();
       showToast("已恢复默认文章");
     });
 
-    init();
+    if (sessionStorage.getItem(SESSION_KEY) === "1") {
+      enterAdmin();
+    }
   </script>
 </body>
 </html>
