@@ -1315,6 +1315,9 @@ section[id] {
   .header-actions {
     gap: 6px;
   }
+  .header-actions [data-lang-toggle] {
+    display: none;
+  }
   .header-actions .brut-btn-sm {
     padding: 7px 9px;
     font-size: 0.7rem;
