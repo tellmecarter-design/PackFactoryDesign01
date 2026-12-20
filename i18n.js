@@ -159,6 +159,7 @@
     { sel: ".site-footer .footer-grid > div:nth-child(2) .footer-title", zh: "核心产品" },
     { sel: ".site-footer .footer-grid > div:nth-child(3) .footer-title", zh: "公司与条款" },
     { sel: ".site-footer .footer-grid > div:nth-child(4) .footer-title", zh: "直接联系" },
+    { sel: ".site-footer .footer-grid > div:nth-child(4) li:nth-child(3)", zh: "时间：周一至周六 · 平均 2 小时回复" },
     { sel: '.site-footer a[href="tyvek-tote.html"]', zh: "杜邦纸手提袋" },
     { sel: '.site-footer a[href="pvc-bag.html"]', zh: "透明 PVC 化妆包" },
     { sel: '.site-footer a[href="canvas-pouch.html"]', zh: "帆布束口袋" },
@@ -168,6 +169,10 @@
     { sel: '.site-footer a[href="policies.html#privacy"]', zh: "隐私政策" },
     { sel: '.site-footer a[href="policies.html#terms"]', zh: "服务条款" },
     { sel: '.site-footer button[data-open-modal="sample"]', zh: "下单样品套装" },
+    { sel: '#f-product option:nth-child(1)', zh: "杜邦纸手提袋" },
+    { sel: '#f-product option:nth-child(2)', zh: "PVC 化妆包" },
+    { sel: '#f-product option:nth-child(3)', zh: "帆布束口袋" },
+    { sel: '#f-product option:nth-child(4)', zh: "3 款样品套装 ($9.90)" },
 
     // Mobile drawer
     { sel: '#mobile-nav a[href="#products"]', zh: "全部产品" },
@@ -218,14 +223,22 @@
     { sel: '.detail-info a[href="index.html#calculator"]', zh: "去算价器配置并锁价 →" },
     { sel: '.detail-info a.brut-btn-wa', zh: "WhatsApp 快速询价" },
     { sel: '.section-head a[href="factory.html"]', zh: "查看印刷车间实力 →" },
+    { sel: '.section .section-head .sticker-ink', zh: "更多工厂直供产品" },
+    { sel: '.section .section-head h2.section-title', zh: "搭配更多热销包装袋。" },
     { sel: '.products-grid a[href="tyvek-tote.html"].brut-btn', zh: "查看杜邦纸袋详情 →" },
     { sel: '.products-grid a[href="pvc-bag.html"].brut-btn', zh: "查看 PVC 包详情 →" },
     { sel: '.products-grid a[href="canvas-pouch.html"].brut-btn', zh: "查看帆布袋详情 →" },
+    { sel: '.products-grid article:nth-child(1) .product-card-topbar span:nth-child(1)', zh: "推荐搭配" },
+    { sel: '.products-grid article:nth-child(2) .product-card-topbar span:nth-child(1)', zh: "推荐搭配" },
 
     // ===== Factory Page (factory.html) =====
     { sel: 'main .section-head .sticker-yellow', zh: "源头直产 · 实力可验" },
     { sel: 'main .section-head h1', zh: "用实力证明品质，而不只是口头承诺。" },
     { sel: 'main .section-head a.brut-btn-wa', zh: "预约 10 分钟视频验厂" },
+    { sel: '.section:nth-of-type(3) .section-head .sticker-ink', zh: "自有产线配置" },
+    { sel: '.section:nth-of-type(3) .section-head h2', zh: "核心设备清单。" },
+    { sel: '.section:nth-of-type(4) .section-head .sticker-cobalt', zh: "严控品质标准" },
+    { sel: '.section:nth-of-type(4) .section-head h2', zh: "4 步全流程质检。" },
     { sel: '.spec-table thead th:nth-child(1)', zh: "核心设备类型" },
     { sel: '.spec-table thead th:nth-child(2)', zh: "台数" },
     { sel: '.spec-table thead th:nth-child(3)', zh: "主要用途" },
@@ -350,11 +363,25 @@
       { sel: "main h1.section-title", zh: "政策说明与买家保障。" },
       { sel: "main h1.section-title + p", zh: "最近更新：2026 年 12 月。涵盖样品购买、大货定制生产与全球物流的透明条款。" },
       { sel: "#shipping .sticker", zh: "物流与售后" },
+      { sel: "#shipping h3:nth-of-type(1)", zh: "生产与发货时效" },
+      { sel: "#shipping ul:nth-of-type(1)", html: true, zh: "<li><strong>现货素包样品：</strong>24–48 个工作小时内发出。</li><li><strong>定制印刷样品：</strong>确认效果图后 3 个工作日内完成。</li><li><strong>大货定制订单：</strong>通常 7–10 个工作日（视数量与工艺而定）。</li>" },
+      { sel: "#shipping h3:nth-of-type(2)", zh: "全球物流方式" },
+      { sel: "#shipping ul:nth-of-type(2)", html: true, zh: "<li><strong>DHL / FedEx / UPS 快递：</strong>4–6 个工作日门到门直达。</li><li><strong>空派 DDP（含税双清）：</strong>8–12 个工作日。</li><li><strong>海派 DDP（1,000+ 件最划算）：</strong>25–35 天送达欧美仓库或亚马逊 FBA。</li>" },
+      { sel: "#shipping h3:nth-of-type(3)", zh: "样品抵扣与售后保障" },
+      { sel: "#shipping p", html: true, zh: "首笔满 500 件大货订单可 <strong>100% 抵扣样品费</strong>。定制印刷产品开工后不支持无理由退换；如收到后存在印错、尺寸偏差或运输破损，请在签收 <strong>7 天内</strong>拍照联系我们，免费重做或退款。" },
       { sel: "#privacy .sticker", zh: "数据安全" },
-      { sel: "#terms .sticker", zh: "商业条款" },
-      { sel: "#shipping p", zh: "首笔满 500 件大货订单可 100% 抵扣样品费。定制印刷产品开工后不支持无理由退换；如收到后存在印错、尺寸偏差或运输破损，请在签收 7 天内拍照联系我们，免费重做或退款。" },
       { sel: "#privacy p:first-of-type", zh: "我们仅收集你在询盘、拿样或下单表单中主动提交的联系与订单信息（姓名、邮箱、WhatsApp、收货地址与自愿上传的 Logo 图稿）。" },
-      { sel: "#terms p:first-of-type", zh: "大货开印前我们都会提供数字效果图供你书面确认。因材质肌理与屏幕色差产生的 ±5% 轻微色差属于包装印刷行业常规范围。" }
+      { sel: "#privacy h3:nth-of-type(1)", zh: "我们如何使用这些信息" },
+      { sel: "#privacy ul", html: true, zh: "<li>用于制作报价单、数字效果图与形式发票。</li><li>用于回复你的咨询并安排样品或大货发货。</li><li>通过匿名统计（如 Google Analytics）持续优化网站体验。</li>" },
+      { sel: "#privacy h3:nth-of-type(2)", zh: "图稿与商业机密保护" },
+      { sel: "#privacy p:nth-of-type(2)", zh: "所有上传的品牌 Logo 与设计图稿知识产权均归你所有，我们绝不向第三方出售客户数据或泄露客户设计。" },
+      { sel: "#terms .sticker", zh: "商业条款" },
+      { sel: "#terms h3:nth-of-type(1)", zh: "效果图确认与允许色差" },
+      { sel: "#terms p:nth-of-type(1)", zh: "大货开印前我们都会提供数字效果图供你书面确认。因材质肌理与屏幕色差产生的 ±5% 轻微色差属于包装印刷行业常规范围。" },
+      { sel: "#terms h3:nth-of-type(2)", zh: "付款方式" },
+      { sel: "#terms ul", html: true, zh: "<li><strong>样品与现货单：</strong>100% 预付（支持 Stripe、PayPal 或对公转账）。</li><li><strong>大货定制单：</strong>30%–50% 订金排产，出货前发质检照片确认后付尾款。</li>" },
+      { sel: "#terms h3:nth-of-type(3)", zh: "大货数量公差" },
+      { sel: "#terms p:nth-of-type(2)", zh: "按行业标准，定制大货允许 ±3% 的溢短装，最终按实际出货数量结算。" }
     );
   }
 
@@ -404,13 +431,16 @@
       btn.setAttribute("aria-label", isZh ? "Switch to English" : "切换为中文");
     });
 
-    // Update cart button text carefully without wiping badge
-    const cartBtn = document.getElementById("btn-open-cart");
+    // Update cart button text carefully without wiping badge (works on both home and subpages)
+    const cartBtn = document.getElementById("btn-open-cart") || document.querySelector('.header-actions a[aria-label="View cart on home page"]');
     const badge = document.getElementById("cart-count");
     if (cartBtn && badge) {
       const countVal = badge.textContent;
       cartBtn.innerHTML = `${isZh ? "购物袋" : "Cart"} <span class="cart-badge" id="cart-count">${countVal}</span>`;
     }
+
+    // Re-render dynamic calculator & cart labels if present
+    document.dispatchEvent(new CustomEvent("bagdrop:langchange", { detail: { lang } }));
 
     try {
       localStorage.setItem(LANG_KEY, lang);

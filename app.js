@@ -101,17 +101,49 @@
     return { p, tier, unit, total, savings, savePct };
   }
 
+  function isZh() {
+    return document.documentElement.lang === "zh-CN";
+  }
+
+  function localizeProductName(id) {
+    if (!isZh()) return PRODUCTS[id].name;
+    return id === "tyvek" ? "Tyvek® 杜邦纸手提袋" : id === "pvc" ? "透明 PVC 化妆包" : "帆布束口袋";
+  }
+
+  function localizeSize(size) {
+    if (!isZh()) return SIZE_LABEL[size];
+    return size === "standard" ? "标准尺寸" : size === "large" ? "大号" : "定制尺寸";
+  }
+
+  function localizePrint(print) {
+    if (!isZh()) return PRINT_LABEL[print];
+    return print === "blank" ? "素包不印" : print === "1color" ? "单色丝印" : "全彩印刷";
+  }
+
+  function localizeLead(lead) {
+    return isZh() ? lead.replace("days", "天") : lead;
+  }
+
+  function localizeTier(label) {
+    if (!isZh()) return label;
+    return label
+      .replace("Bulk", "大货批发")
+      .replace("Wholesale", "批发档")
+      .replace("Small Batch", "小批定制")
+      .replace("Sample / Retail", "拿样/零售");
+  }
+
   function renderCalculator() {
     const q = calcQuote();
     $("#res-unit").textContent = money(q.unit);
-    $("#res-product").textContent = q.p.name;
-    $("#res-spec").textContent = `${SIZE_LABEL[state.size]} · ${PRINT_LABEL[state.print]}`;
-    $("#res-qty").textContent = `${state.qty.toLocaleString("en-US")} pcs`;
-    $("#res-lead").textContent = q.tier.lead;
+    $("#res-product").textContent = localizeProductName(q.p.id);
+    $("#res-spec").textContent = `${localizeSize(state.size)} · ${localizePrint(state.print)}`;
+    $("#res-qty").textContent = isZh() ? `${state.qty.toLocaleString("en-US")} 个` : `${state.qty.toLocaleString("en-US")} pcs`;
+    $("#res-lead").textContent = localizeLead(q.tier.lead);
     $("#res-savings").textContent = q.savings > 0 ? `-${money(q.savings)}` : "$0.00";
     $("#res-total").textContent = money(q.total);
-    $("#tier-badge").textContent = `Tier: ${q.tier.label}`;
-    $("#calc-save-pct").textContent = q.savePct > 0 ? `SAVE ${q.savePct}%` : "SAMPLE RATE";
+    $("#tier-badge").textContent = isZh() ? `档位：${localizeTier(q.tier.label)}` : `Tier: ${q.tier.label}`;
+    $("#calc-save-pct").textContent = q.savePct > 0 ? (isZh() ? `省 ${q.savePct}%` : `SAVE ${q.savePct}%`) : (isZh() ? "样品价" : "SAMPLE RATE");
 
     $$("[data-preset]").forEach((btn) => {
       btn.classList.toggle("active", Number(btn.dataset.preset) === state.qty);
@@ -199,7 +231,7 @@
     if (state.cart.length === 0) {
       listEl.innerHTML = `<div style="text-align:center; padding:36px 12px; font-weight:700; color:var(--ink-soft);">
         <div style="font-size:2rem; margin-bottom:8px;">🛍️</div>
-        Your cart is empty.<br/>Add a sample bag or calculate a bulk order.
+        ${isZh() ? "购物袋还是空的。<br/>先加购一个样品，或去算价器配置大货吧！" : "Your cart is empty.<br/>Add a sample bag or calculate a bulk order."}
       </div>`;
       $("#cart-subtotal").textContent = "$0.00";
       return;
@@ -213,11 +245,11 @@
       subtotal += lineTotal;
       return `
         <div class="cart-item">
-          <img src="${p.img}" alt="${p.name}" />
+          <img src="${p.img}" alt="${localizeProductName(item.productId)}" />
           <div style="min-width:0;">
-            <div style="font-weight:800; font-size:0.86rem; line-height:1.25;">${p.name}</div>
-            <div style="font-size:0.74rem; color:var(--ink-soft); font-weight:600;">${SIZE_LABEL[item.size]} · ${PRINT_LABEL[item.print]}</div>
-            <div class="cart-tier-note">${money(unit)}/pc (${tier.label})</div>
+            <div style="font-weight:800; font-size:0.86rem; line-height:1.25;">${localizeProductName(item.productId)}</div>
+            <div style="font-size:0.74rem; color:var(--ink-soft); font-weight:600;">${localizeSize(item.size)} · ${localizePrint(item.print)}</div>
+            <div class="cart-tier-note">${money(unit)}/${isZh() ? "个" : "pc"} (${localizeTier(tier.label)})</div>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:8px; flex-wrap:wrap;">
               <div style="display:flex; align-items:center; gap:4px;">
                 <button class="opt-btn" style="padding:2px 8px;" data-dec="${idx}" aria-label="Decrease quantity">-</button>
@@ -565,6 +597,12 @@
     window.addEventListener("scroll", toggleFab, { passive: true });
     toggleFab();
   }
+
+  // Re-render dynamic calculator & cart copy when user switches EN/ZH
+  document.addEventListener("bagdrop:langchange", () => {
+    renderCalculator();
+    renderCart();
+  });
 
   // Initial render
   renderCalculator();
