@@ -44,6 +44,19 @@
     if (e.key === "Escape") closeMenu();
   });
 
+  // Inject Google Analytics 4 automatically on all subpages when configured in config.js
+  const CFG = window.SITE_CONFIG || {};
+  if (CFG.gaMeasurementId && /^G-[A-Z0-9]+$/i.test(CFG.gaMeasurementId)) {
+    const gaScript = document.createElement("script");
+    gaScript.async = true;
+    gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(CFG.gaMeasurementId)}`;
+    document.head.appendChild(gaScript);
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", CFG.gaMeasurementId);
+  }
+
   // Product detail gallery thumbnail switcher
   const mainImg = document.getElementById("detail-main");
   if (mainImg) {

@@ -12,5 +12,5 @@ window.SITE_CONFIG = {
   formEndpoint: "https://formsubmit.co/ajax/tellmecarter@gmail.com",
 
   // 2) Google Analytics 4 衡量 ID（格式如 "G-XXXXXXXXXX"），留空则不加载统计脚本
-  gaMeasurementId: ""
+  gaMeasurementId: "G-M83R4MMQC0"
 };
