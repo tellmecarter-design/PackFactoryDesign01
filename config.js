@@ -4,12 +4,12 @@
 window.SITE_CONFIG = {
   brandName: "BAGDROP.",
   domain: "https://example-packaging.com",
-  email: "hello@bagdrop-print.com",
+  email: "tellmecarter@gmail.com",
   whatsappNumber: "8613800000000",
 
-  // 1) 真实询盘表单接口（推荐 Formspree: https://formspree.io 注册后新建表单，把 https://formspree.io/f/xxxxxxx 填在下面）
-  //    留空时使用本地演示回执模式，方便离线展示给客户。
-  formEndpoint: "",
+  // 1) 真实询盘表单接口（当前使用 FormSubmit 免注册接口，支持直接收 Logo 附件！）
+  //    第一次提交测试询盘后，请去收件箱点击 Activate Form 激活，之后每条询盘自动直达邮箱。
+  formEndpoint: "https://formsubmit.co/ajax/tellmecarter@gmail.com",
 
   // 2) Google Analytics 4 衡量 ID（格式如 "G-XXXXXXXXXX"），留空则不加载统计脚本
   gaMeasurementId: ""

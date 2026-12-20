@@ -503,6 +503,9 @@
       submitBtn.textContent = "Sending...";
       try {
         const fd = new FormData();
+        fd.append("_subject", `New BAGDROP Inquiry #${ref}`);
+        fd.append("_template", "table");
+        fd.append("_captcha", "false");
         fd.append("reference", ref);
         fd.append("name", name);
         fd.append("contact", contact);
@@ -516,7 +519,11 @@
           body: fd,
           headers: { Accept: "application/json" }
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || `HTTP ${res.status}`);
+        if (data.success === "false" || data.success === false) {
+          throw new Error(data.message || "Please check email to activate form.");
+        }
 
         ok.style.background = "var(--yellow)";
         ok.style.display = "block";
