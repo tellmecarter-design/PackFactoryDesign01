@@ -604,6 +604,26 @@
     renderCart();
   });
 
+  // Apply live price edits saved from /admin CMS preview panel (when present)
+  try {
+    const rawSite = localStorage.getItem("bagdrop_site_override_v1");
+    if (rawSite) {
+      const ov = JSON.parse(rawSite);
+      if (ov && ov.prices) {
+        Object.keys(PRODUCTS).forEach((k) => {
+          const op = ov.prices[k];
+          if (!op) return;
+          PRODUCTS[k].tiers = [
+            { min: 1000, price: Number(op.tier1000) || PRODUCTS[k].tiers[0].price, label: "1,000+ Bulk", lead: "7–10 days" },
+            { min: 500, price: Number(op.tier500) || PRODUCTS[k].tiers[1].price, label: "500+ Wholesale", lead: "6–9 days" },
+            { min: 100, price: Number(op.tier100) || PRODUCTS[k].tiers[2].price, label: "100+ Small Batch", lead: "5–7 days" },
+            { min: 1, price: Number(op.tier1) || PRODUCTS[k].tiers[3].price, label: "1–99 Sample / Retail", lead: "2–3 days" }
+          ];
+        });
+      }
+    }
+  } catch {}
+
   // Initial render
   renderCalculator();
   renderCart();

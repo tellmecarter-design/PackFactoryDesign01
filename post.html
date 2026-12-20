@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Article — BAGDROP.</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo font-display">BAGDROP.</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html#products">All Bags</a>
+        <a href="factory.html">Factory</a>
+        <a href="news.html">News</a>
+        <a href="index.html#calculator">Price Calc</a>
+        <a href="policies.html">Policies</a>
+      </nav>
+      <div class="header-actions">
+        <button class="brut-btn brut-btn-sm" data-lang-toggle aria-label="切换为中文">中文</button>
+        <a href="index.html#calculator" class="brut-btn brut-btn-sm brut-btn-cobalt">Price Calc</a>
+        <a href="index.html#products" class="brut-btn brut-btn-sm" aria-label="View cart on home page">Cart <span class="cart-badge" id="cart-count">0</span></a>
+        <button class="hamburger-btn" id="btn-open-menu" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container" style="max-width:860px;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="news.html">News</a>
+        <span>/</span>
+        <span id="post-crumb">Article</span>
+      </nav>
+
+      <article id="post-article" style="padding:18px 0 64px;"></article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:0.8rem; font-weight:600; color:var(--ink-soft);">
+      <span>© 2026 BAGDROP. All rights reserved.</span>
+      <span><a href="news.html" style="color:var(--ink);">All News</a> · <a href="index.html" style="color:var(--ink);">Back to Home</a></span>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <nav class="mobile-nav-drawer" id="mobile-nav" aria-label="Mobile navigation">
+    <div class="drawer-head">
+      <strong class="font-display" style="font-size:1.05rem;">BAGDROP.</strong>
+      <button class="icon-close" id="btn-close-menu" aria-label="Close menu">✕</button>
+    </div>
+    <div class="mobile-nav-list">
+      <a href="index.html" data-close-menu>Home</a>
+      <a href="index.html#products" data-close-menu>All Bags</a>
+      <a href="factory.html" data-close-menu>Factory Tour</a>
+      <a href="news.html" data-close-menu>News</a>
+      <a href="index.html#calculator" data-close-menu>Price Calculator</a>
+      <a href="policies.html" data-close-menu>Shipping &amp; Policies</a>
+      <button class="brut-btn" style="width:100%;" data-lang-toggle data-close-menu>中文</button>
+    </div>
+  </nav>
+
+  <script src="config.js?v=2"></script>
+  <script src="subpage.js?v=2"></script>
+  <script src="i18n.js?v=3"></script>
+  <script src="news.js?v=1"></script>
+</body>
+</html>

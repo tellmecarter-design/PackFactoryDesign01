@@ -1,0 +1,36 @@
+{
+  "brandName": "BAGDROP.",
+  "email": "tellmecarter@gmail.com",
+  "whatsappNumber": "8613800000000",
+  "tagline": "Factory-direct custom packaging & printing for global brands, e-commerce sellers, and event teams.",
+  "heroNotice": "FACTORY DIRECT · ZERO MARKUP",
+  "prices": {
+    "tyvek": {
+      "name": "Tyvek® Tote Bag",
+      "nameZh": "Tyvek® 杜邦纸手提袋",
+      "tier1": 2.90,
+      "tier100": 1.65,
+      "tier500": 1.15,
+      "tier1000": 0.85,
+      "leadBulk": "7–10 days"
+    },
+    "pvc": {
+      "name": "Clear PVC Cosmetic Bag",
+      "nameZh": "透明 PVC 化妆包",
+      "tier1": 1.80,
+      "tier100": 0.95,
+      "tier500": 0.68,
+      "tier1000": 0.48,
+      "leadBulk": "7–10 days"
+    },
+    "canvas": {
+      "name": "Canvas Drawstring Pouch",
+      "nameZh": "帆布束口袋",
+      "tier1": 1.50,
+      "tier100": 0.85,
+      "tier500": 0.58,
+      "tier1000": 0.42,
+      "leadBulk": "7–10 days"
+    }
+  }
+}
