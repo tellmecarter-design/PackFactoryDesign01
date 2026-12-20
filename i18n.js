@@ -195,8 +195,171 @@
     { sel: "#upload-zone > div:nth-of-type(1)", zh: "拖拽图稿到此处，或点击选择文件" },
     { sel: "#upload-zone > div:nth-of-type(2)", zh: "支持 .AI / .PDF / .EPS / .SVG / .PNG / .JPG（最大 25 MB）" },
     { sel: 'label[for="f-notes"]', zh: "印刷要求 / 尺寸 / 期望交期" },
-    { sel: "#modal-submit-btn", zh: "发送询盘，2 小时内回复报价 →" }
+    { sel: "#modal-submit-btn", zh: "发送询盘，2 小时内回复报价 →" },
+
+    // ===== Shared Subpage Navigation & Footer =====
+    { sel: '.header-actions a[href="index.html#calculator"]', zh: "在线算价" },
+    { sel: '.nav-links a[href="index.html#products"]', zh: "全部产品" },
+    { sel: '.nav-links a[href="index.html#calculator"]', zh: "在线算价" },
+    { sel: '.nav-links a[href="index.html#printing"]', zh: "印刷工艺" },
+    { sel: '.nav-links a[href="policies.html"]', zh: "物流与条款" },
+    { sel: '.nav-links a[href="policies.html#shipping"]', zh: "物流说明" },
+    { sel: '.nav-links a[href="policies.html#privacy"]', zh: "隐私政策" },
+    { sel: '#mobile-nav a[href="index.html"]', zh: "返回首页" },
+    { sel: '#mobile-nav a[href="index.html#products"]', zh: "全部产品" },
+    { sel: '#mobile-nav a[href="index.html#calculator"]', zh: "在线算价" },
+    { sel: '#mobile-nav a[href="index.html#printing"]', zh: "印刷工艺" },
+    { sel: '.breadcrumb a[href="index.html"]', zh: "首页" },
+    { sel: '.breadcrumb a[href="index.html#products"]', zh: "全部产品" },
+    { sel: '.site-footer a[href="index.html"]', zh: "返回首页" },
+    { sel: '.site-footer a[href="factory.html"]', zh: "工厂实力与设备" },
+
+    // ===== Product Detail Common =====
+    { sel: '.detail-info a[href="index.html#calculator"]', zh: "去算价器配置并锁价 →" },
+    { sel: '.detail-info a.brut-btn-wa', zh: "WhatsApp 快速询价" },
+    { sel: '.section-head a[href="factory.html"]', zh: "查看印刷车间实力 →" },
+    { sel: '.products-grid a[href="tyvek-tote.html"].brut-btn', zh: "查看杜邦纸袋详情 →" },
+    { sel: '.products-grid a[href="pvc-bag.html"].brut-btn', zh: "查看 PVC 包详情 →" },
+    { sel: '.products-grid a[href="canvas-pouch.html"].brut-btn', zh: "查看帆布袋详情 →" },
+
+    // ===== Factory Page (factory.html) =====
+    { sel: 'main .section-head .sticker-yellow', zh: "源头直产 · 实力可验" },
+    { sel: 'main .section-head h1', zh: "用实力证明品质，而不只是口头承诺。" },
+    { sel: 'main .section-head a.brut-btn-wa', zh: "预约 10 分钟视频验厂" },
+    { sel: '.spec-table thead th:nth-child(1)', zh: "核心设备类型" },
+    { sel: '.spec-table thead th:nth-child(2)', zh: "台数" },
+    { sel: '.spec-table thead th:nth-child(3)', zh: "主要用途" },
+    { sel: '.spec-table thead th:nth-child(4)', zh: "产能 / 规格" },
+
+    // ===== Policies Page (policies.html) =====
+    { sel: '.policy-nav a[href="#shipping"]', zh: "物流与退换货" },
+    { sel: '.policy-nav a[href="#privacy"]', zh: "隐私政策" },
+    { sel: '.policy-nav a[href="#terms"]', zh: "服务条款" },
+    { sel: '#shipping h2', zh: "物流与退换货政策" },
+    { sel: '#privacy h2', zh: "隐私保护政策" },
+    { sel: '#terms h2', zh: "服务与合作条款" }
   ];
+
+  // Page-specific rich translations for subpages
+  const path = window.location.pathname.toLowerCase();
+  const pageExtra = [];
+
+  if (path.includes("tyvek-tote")) {
+    pageExtra.push(
+      { sel: ".breadcrumb span:last-child", zh: "Tyvek® 杜邦纸手提袋" },
+      { sel: ".detail-info .sticker", zh: "★ 主推爆款 · 型号 BD-TYVEK-108" },
+      { sel: ".detail-info h1", zh: "定制 DuPont™ Tyvek® 杜邦纸手提袋" },
+      { sel: ".detail-info > p", zh: "超轻高密度聚乙烯材料，自带挺括纸感、防水耐撕，可平铺折叠大幅节省国际运费。专为品牌发布、快闪活动及 D2C 包装打造。" },
+      { sel: ".spec-table tr:nth-child(1) th", zh: "材质" },
+      { sel: ".spec-table tr:nth-child(1) td", zh: "正品 DuPont™ Tyvek® 1056D / 1082D（42g–108g/㎡）" },
+      { sel: ".spec-table tr:nth-child(2) th", zh: "标准尺寸" },
+      { sel: ".spec-table tr:nth-child(2) td", zh: "38 × 40 × 10 cm（支持任意尺寸定制）" },
+      { sel: ".spec-table tr:nth-child(3) th", zh: "提手选择" },
+      { sel: ".spec-table tr:nth-child(3) td", zh: "黑白棉织带、同材质杜邦纸提手、十字加固车缝" },
+      { sel: ".spec-table tr:nth-child(4) th", zh: "印刷工艺" },
+      { sel: ".spec-table tr:nth-child(4) td", zh: "1–4 色丝印、全彩 UV/热转印、金属烫金" },
+      { sel: ".spec-table tr:nth-child(5) th", zh: "内衬/配件" },
+      { sel: ".spec-table tr:nth-child(5) td", zh: "可选牛皮纸内衬、磁吸暗扣或内侧拉链暗袋" },
+      { sel: ".spec-table tr:nth-child(6) th", zh: "起订量 MOQ" },
+      { sel: ".spec-table tr:nth-child(6) td", zh: "素包现货 1 件起 · 定制 Logo 100 件起" },
+      { sel: ".spec-table tr:nth-child(7) th", zh: "交期" },
+      { sel: ".spec-table tr:nth-child(7) td", zh: "打样 3 天 · 大货 7–10 个工作日" },
+      { sel: ".spec-table tr:nth-child(8) th", zh: "包装方式" },
+      { sel: ".spec-table tr:nth-child(8) td", zh: "100 个/外贸箱，平铺装箱降低空海运费" }
+    );
+  } else if (path.includes("pvc-bag")) {
+    pageExtra.push(
+      { sel: ".breadcrumb span:last-child", zh: "透明 PVC 化妆包" },
+      { sel: ".detail-info .sticker", zh: "高透防水 · 型号 BD-PVC-040" },
+      { sel: ".detail-info h1", zh: "定制透明 PVC 化妆包" },
+      { sel: ".detail-info > p", zh: "加厚高透、一擦即净的美妆与旅行收纳袋，适合护肤品牌礼盒、机场安检便携包与零售套装。支持定制拉链配色、包边与高清丝印/UV Logo。" },
+      { sel: ".spec-table tr:nth-child(1) th", zh: "材质" },
+      { sel: ".spec-table tr:nth-child(1) td", zh: "0.3mm–0.5mm 高透、磨砂或幻彩 PVC / TPU" },
+      { sel: ".spec-table tr:nth-child(2) th", zh: "标准尺寸" },
+      { sel: ".spec-table tr:nth-child(2) td", zh: "22 × 14 × 7 cm（支持平袋、立体底、方盒型定制）" },
+      { sel: ".spec-table tr:nth-child(3) th", zh: "拉链与包边" },
+      { sel: ".spec-table tr:nth-child(3) td", zh: "同色系 5 号尼龙拉链、钴蓝/黑/定制色包边、金属拉头" },
+      { sel: ".spec-table tr:nth-child(4) th", zh: "印刷工艺" },
+      { sel: ".spec-table tr:nth-child(4) td", zh: "丝印 Logo、全彩 UV 印刷、热压凹凸标" },
+      { sel: ".spec-table tr:nth-child(5) th", zh: "环保标准" },
+      { sel: ".spec-table tr:nth-child(5) td", zh: "可选低气味无邻苯环保料（符合 EN71 / REACH）" },
+      { sel: ".spec-table tr:nth-child(6) th", zh: "起订量 MOQ" },
+      { sel: ".spec-table tr:nth-child(6) td", zh: "素包现货 1 件起 · 定制 Logo 100 件起" },
+      { sel: ".spec-table tr:nth-child(7) th", zh: "交期" },
+      { sel: ".spec-table tr:nth-child(7) td", zh: "打样 3 天 · 大货 7–10 个工作日" },
+      { sel: ".spec-table tr:nth-child(8) th", zh: "包装方式" },
+      { sel: ".spec-table tr:nth-child(8) td", zh: "独立 OPP 袋或环保散装降低耗材" }
+    );
+  } else if (path.includes("canvas-pouch")) {
+    pageExtra.push(
+      { sel: ".breadcrumb span:last-child", zh: "帆布束口袋" },
+      { sel: ".detail-info .sticker", zh: "原色纯棉 · 型号 BD-CANVAS-08OZ" },
+      { sel: ".detail-info h1", zh: "定制棉质帆布束口袋" },
+      { sel: ".detail-info > p", zh: "可重复使用的棉布束口袋，双抽编织绳顺滑耐用。适合护肤套装、首饰、香薰、服装配件及环保礼盒包装。" },
+      { sel: ".spec-table tr:nth-child(1) th", zh: "材质" },
+      { sel: ".spec-table tr:nth-child(1) td", zh: "6oz / 8oz / 10oz / 12oz 原色本白或潘通定制染色棉布" },
+      { sel: ".spec-table tr:nth-child(2) th", zh: "标准尺寸" },
+      { sel: ".spec-table tr:nth-child(2) td", zh: "15×20cm · 20×28cm · 30×40cm（支持任意定制）" },
+      { sel: ".spec-table tr:nth-child(3) th", zh: "抽绳选择" },
+      { sel: ".spec-table tr:nth-child(3) td", zh: "棉绳、缎带或定制潘通色编织绳" },
+      { sel: ".spec-table tr:nth-child(4) th", zh: "印刷与辅料" },
+      { sel: ".spec-table tr:nth-child(4) td", zh: "丝印、热转印、刺绣、车缝织唛内标" },
+      { sel: ".spec-table tr:nth-child(5) th", zh: "缝制工艺" },
+      { sel: ".spec-table tr:nth-child(5) td", zh: "内部锁边加固走线，袋口穿绳通道平整耐用" },
+      { sel: ".spec-table tr:nth-child(6) th", zh: "起订量 MOQ" },
+      { sel: ".spec-table tr:nth-child(6) td", zh: "素包现货 1 件起 · 定制 Logo 100 件起" },
+      { sel: ".spec-table tr:nth-child(7) th", zh: "交期" },
+      { sel: ".spec-table tr:nth-child(7) td", zh: "打样 3 天 · 大货 7–10 个工作日" },
+      { sel: ".spec-table tr:nth-child(8) th", zh: "包装方式" },
+      { sel: ".spec-table tr:nth-child(8) td", zh: "平铺防潮外贸纸箱封装" }
+    );
+  } else if (path.includes("factory")) {
+    pageExtra.push(
+      { sel: ".breadcrumb span:last-child", zh: "工厂实力与设备" },
+      { sel: ".stats-grid > div:nth-child(1) .stat-label", zh: "印刷与车缝车间" },
+      { sel: ".stats-grid > div:nth-child(2) .stat-label", zh: "日均产能（个）" },
+      { sel: ".stats-grid > div:nth-child(3) .stat-label", zh: "自有生产设备" },
+      { sel: ".stats-grid > div:nth-child(4) .stat-label", zh: "准时交付率" },
+      { sel: ".spec-table tbody tr:nth-child(1) td:nth-child(1)", zh: "全自动丝网印刷机" },
+      { sel: ".spec-table tbody tr:nth-child(1) td:nth-child(3)", zh: "杜邦纸/PVC/帆布 1–4 色专色印刷" },
+      { sel: ".spec-table tbody tr:nth-child(1) td:nth-child(4)", zh: "日产最高 8,000 次印刷" },
+      { sel: ".spec-table tbody tr:nth-child(2) td:nth-child(1)", zh: "平板 UV 数码印刷机" },
+      { sel: ".spec-table tbody tr:nth-child(2) td:nth-child(3)", zh: "透明 PVC 高清全彩渐变图案" },
+      { sel: ".spec-table tbody tr:nth-child(2) td:nth-child(4)", zh: "1440dpi 耐刮光面效果" },
+      { sel: ".spec-table tbody tr:nth-child(3) td:nth-child(1)", zh: "热烫金 / 压纹机" },
+      { sel: ".spec-table tbody tr:nth-child(3) td:nth-child(3)", zh: "金、银、镭射金属光泽 Logo" },
+      { sel: ".spec-table tbody tr:nth-child(3) td:nth-child(4)", zh: "精准温控不伤材质" },
+      { sel: ".spec-table tbody tr:nth-child(4) td:nth-child(1)", zh: "高频 PVC 热合机" },
+      { sel: ".spec-table tbody tr:nth-child(4) td:nth-child(3)", zh: "防水袋无缝热合与包边拉链" },
+      { sel: ".spec-table tbody tr:nth-child(4) td:nth-child(4)", zh: "支持 0.2–0.8mm PVC/TPU" },
+      { sel: ".spec-table tbody tr:nth-child(5) td:nth-child(1)", zh: "工业重机缝纫工位" },
+      { sel: ".spec-table tbody tr:nth-child(5) td:nth-child(3)", zh: "提手加固、束口通道与织唛缝制" },
+      { sel: ".spec-table tbody tr:nth-child(5) td:nth-child(4)", zh: "打叉加固承重测试" },
+      { sel: ".four-grid .info-card:nth-child(1) h3", zh: "来料克重检测" },
+      { sel: ".four-grid .info-card:nth-child(1) p", zh: "核验杜邦纸克重、PVC 透明度气味标准与帆布支数。" },
+      { sel: ".four-grid .info-card:nth-child(2) h3", zh: "印刷对色校验" },
+      { sel: ".four-grid .info-card:nth-child(2) p", zh: "比对潘通色号、附着力擦拭测试与 Logo 位置居中。" },
+      { sel: ".four-grid .info-card:nth-child(3) h3", zh: "拉链与拉力抽检" },
+      { sel: ".four-grid .info-card:nth-child(3) p", zh: "每批按 AQL 标准抽检，拉链开合 30 次与提手承重测试。" },
+      { sel: ".four-grid .info-card:nth-child(4) h3", zh: "出货前拍照确认" },
+      { sel: ".four-grid .info-card:nth-child(4) p", zh: "发货前发送箱数、重量与成品实拍图供买家确认。" }
+    );
+  } else if (path.includes("policies")) {
+    pageExtra.push(
+      { sel: ".breadcrumb span:last-child", zh: "政策与条款" },
+      { sel: "main h1.section-title", zh: "政策说明与买家保障。" },
+      { sel: "main h1.section-title + p", zh: "最近更新：2026 年 12 月。涵盖样品购买、大货定制生产与全球物流的透明条款。" },
+      { sel: "#shipping .sticker", zh: "物流与售后" },
+      { sel: "#privacy .sticker", zh: "数据安全" },
+      { sel: "#terms .sticker", zh: "商业条款" },
+      { sel: "#shipping p", zh: "首笔满 500 件大货订单可 100% 抵扣样品费。定制印刷产品开工后不支持无理由退换；如收到后存在印错、尺寸偏差或运输破损，请在签收 7 天内拍照联系我们，免费重做或退款。" },
+      { sel: "#privacy p:first-of-type", zh: "我们仅收集你在询盘、拿样或下单表单中主动提交的联系与订单信息（姓名、邮箱、WhatsApp、收货地址与自愿上传的 Logo 图稿）。" },
+      { sel: "#terms p:first-of-type", zh: "大货开印前我们都会提供数字效果图供你书面确认。因材质肌理与屏幕色差产生的 ±5% 轻微色差属于包装印刷行业常规范围。" }
+    );
+  }
+
+  // Merge extra subpage translations
+  selectorTranslations.push(...pageExtra);
 
   // Store original English content once
   const originals = selectorTranslations.map((item) => {
