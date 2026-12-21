@@ -1,36 +1,114 @@
 {
   "brandName": "BAGDROP.",
+  "logoUrl": "",
+  "domain": "https://packfactorydesign01.tellmecarter.workers.dev",
   "email": "tellmecarter@gmail.com",
   "whatsappNumber": "8613800000000",
-  "tagline": "Factory-direct custom packaging & printing for global brands, e-commerce sellers, and event teams.",
-  "heroNotice": "FACTORY DIRECT · ZERO MARKUP",
-  "prices": {
-    "tyvek": {
+  "turnstileSiteKey": "",
+  "heroNotice": "FACTORY DIRECT · ZERO MARKUP · TYVEK® TOTES FROM $0.85 / PC · MOQ 1 PC SAMPLE",
+  "heroNoticeZh": "源头工厂直供 · 零中间商加价 · 杜邦纸手提袋低至 $0.85 / 个 · 1 件起拿样",
+  "hero": {
+    "badge": "★ Direct Print Floor · Built for Brands",
+    "badgeZh": "★ 源头直印车间 · 专为品牌打造",
+    "titleLine1": "Crinkly. Tough.",
+    "titleLine1Zh": "挺括 · 耐撕防水",
+    "titleLine2": "Factory",
+    "titleLine2Zh": "工厂",
+    "highlight": "Direct.",
+    "highlightZh": "直供。",
+    "subtitle": "Retail-grade DuPont™ Tyvek® tote bags printed straight on our own floor — starting at $0.85/pc with zero middleman markup. Order 1 blank sample or scale to 10,000+ with your logo.",
+    "subtitleZh": "零售级品质 DuPont™ Tyvek® 杜邦纸手提袋，自有印刷车间直出 — 大货低至 $0.85/个，零中间商差价。支持 1 件现货拿样，也支持 10,000+ 定制 Logo 批发。"
+  },
+  "factory": {
+    "image": "assets/factory-floor.jpg",
+    "area": "3,200 ㎡",
+    "monthlyCapacity": "750,000+",
+    "dailyCapacity": "25,000+",
+    "machines": "38 Sets",
+    "minMoq": "1 PC",
+    "onTimeRate": "99.4%"
+  },
+  "products": [
+    {
+      "id": "tyvek",
+      "sku": "BD-TYVEK-108",
       "name": "Tyvek® Tote Bag",
       "nameZh": "Tyvek® 杜邦纸手提袋",
-      "tier1": 2.90,
-      "tier100": 1.65,
-      "tier500": 1.15,
-      "tier1000": 0.85,
-      "leadBulk": "7–10 days"
+      "badge": "★ Flagship · Most Popular",
+      "badgeZh": "★ 主推爆款 · 最受欢迎",
+      "specTag": "108g/㎡ DuPont™",
+      "specTagZh": "108g/㎡ 杜邦纸",
+      "desc": "Waterproof, featherlight, tactile paper-crinkle feel. Built for retail launches, pop-ups & brand merch.",
+      "descZh": "防水、轻盈、自带高级褶皱纸感，适合品牌上新、快闪活动与潮流周边。",
+      "image": "assets/tyvek-tote.jpg",
+      "detailUrl": "tyvek-tote.html",
+      "moq": "1 pc blank / 100 pcs custom",
+      "moqZh": "素包 1 件 / 定制 100 件",
+      "leadSample": "2–3 days",
+      "leadBulk": "7–10 days",
+      "marketRef": 1.75,
+      "enabled": true,
+      "featured": true,
+      "prices": {
+        "tier1": 2.90,
+        "tier100": 1.65,
+        "tier500": 1.15,
+        "tier1000": 0.85
+      }
     },
-    "pvc": {
+    {
+      "id": "pvc",
+      "sku": "BD-PVC-040",
       "name": "Clear PVC Cosmetic Bag",
       "nameZh": "透明 PVC 化妆包",
-      "tier1": 1.80,
-      "tier100": 0.95,
-      "tier500": 0.68,
-      "tier1000": 0.48,
-      "leadBulk": "7–10 days"
+      "badge": "Clear & Waterproof",
+      "badgeZh": "高透防水",
+      "specTag": "0.3–0.5mm PVC",
+      "specTagZh": "0.3–0.5mm PVC",
+      "desc": "Heavy-duty crystal-clear PVC with smooth zippers, custom color piping & crisp silkscreen logos.",
+      "descZh": "加厚高透环保 PVC，顺滑拉链、定制配色包边与高清丝印 Logo。",
+      "image": "assets/pvc-bag.jpg",
+      "detailUrl": "pvc-bag.html",
+      "moq": "1 pc blank / 100 pcs custom",
+      "moqZh": "素包 1 件 / 定制 100 件",
+      "leadSample": "2–3 days",
+      "leadBulk": "7–10 days",
+      "marketRef": 1.05,
+      "enabled": true,
+      "featured": false,
+      "prices": {
+        "tier1": 1.80,
+        "tier100": 0.95,
+        "tier500": 0.68,
+        "tier1000": 0.48
+      }
     },
-    "canvas": {
+    {
+      "id": "canvas",
+      "sku": "BD-CANVAS-08OZ",
       "name": "Canvas Drawstring Pouch",
       "nameZh": "帆布束口袋",
-      "tier1": 1.50,
-      "tier100": 0.85,
-      "tier500": 0.58,
-      "tier1000": 0.42,
-      "leadBulk": "7–10 days"
+      "badge": "Unbleached Cotton",
+      "badgeZh": "原色纯棉",
+      "specTag": "6oz–12oz Canvas",
+      "specTagZh": "6oz–12oz 帆布",
+      "desc": "Soft woven cotton with durable braided cords. Ideal for skincare, jewelry, apparel & gift sets.",
+      "descZh": "柔软棉麻肌理搭配耐磨编织抽绳，适合护肤、饰品、服装与礼盒包装。",
+      "image": "assets/canvas-pouch.jpg",
+      "detailUrl": "canvas-pouch.html",
+      "moq": "1 pc blank / 100 pcs custom",
+      "moqZh": "素包 1 件 / 定制 100 件",
+      "leadSample": "2–3 days",
+      "leadBulk": "7–10 days",
+      "marketRef": 0.90,
+      "enabled": true,
+      "featured": false,
+      "prices": {
+        "tier1": 1.50,
+        "tier100": 0.85,
+        "tier500": 0.58,
+        "tier1000": 0.42
+      }
     }
-  }
+  ]
 }

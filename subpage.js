@@ -1,8 +1,7 @@
-/* BAGDROP. — Shared Subpage Interactions (Mobile Drawer, Cart Badge Sync, Gallery Thumbs) */
+/* BAGDROP. — Shared Subpage Interactions (Mobile Drawer, Cart Badge Sync, Gallery Thumbs, Live Cloud Branding/Factory Data) */
 (function () {
   const CART_KEY = "bagdrop_cart_v1";
 
-  // Sync cart badge from localStorage across all pages
   function syncCartBadge() {
     const badge = document.getElementById("cart-count");
     if (!badge) return;
@@ -44,7 +43,53 @@
     if (e.key === "Escape") closeMenu();
   });
 
-  // Inject Google Analytics 4 automatically on all subpages when configured in config.js
+  // Hydrate subpages with live /api/site branding & factory stats
+  (async () => {
+    try {
+      const r = await fetch("/api/site", { cache: "no-cache" });
+      if (!r.ok) return;
+      const site = await r.json();
+      if (!site || typeof site !== "object") return;
+
+      if (site.brandName) {
+        document.querySelectorAll(".brand-logo").forEach((el) => {
+          if (site.logoUrl) {
+            el.innerHTML = `<img src="${site.logoUrl}" alt="${site.brandName}" style="height:26px;width:auto;display:block;" />`;
+          } else {
+            el.textContent = site.brandName;
+          }
+        });
+      }
+      if (site.email) {
+        document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
+          a.href = `mailto:${site.email}`;
+          a.textContent = site.email;
+        });
+      }
+      if (site.whatsappNumber) {
+        const wa = String(site.whatsappNumber).replace(/[^0-9]/g, "");
+        document.querySelectorAll('a[href^="https://wa.me/"]').forEach((a) => {
+          const u = new URL(a.href);
+          a.href = `https://wa.me/${wa}${u.search}`;
+          if (a.textContent.trim().startsWith("+")) a.textContent = `+${wa}`;
+        });
+      }
+
+      // Factory page dynamic image & stats
+      if (window.location.pathname.includes("factory") && site.factory) {
+        const fac = site.factory;
+        const banner = document.querySelector(".factory-banner-img img");
+        if (banner && fac.image) banner.src = fac.image;
+        const nums = document.querySelectorAll(".stats-grid .stat-num");
+        if (nums[0] && fac.area) nums[0].textContent = fac.area;
+        if (nums[1] && fac.dailyCapacity) nums[1].textContent = fac.dailyCapacity;
+        if (nums[2] && fac.machines) nums[2].textContent = fac.machines;
+        if (nums[3] && fac.onTimeRate) nums[3].textContent = fac.onTimeRate;
+      }
+    } catch {}
+  })();
+
+  // Inject Google Analytics 4 automatically on all subpages when configured
   const CFG = window.SITE_CONFIG || {};
   if (CFG.gaMeasurementId && /^G-[A-Z0-9]+$/i.test(CFG.gaMeasurementId)) {
     const gaScript = document.createElement("script");

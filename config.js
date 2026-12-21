@@ -1,16 +1,19 @@
-/* BAGDROP. — Central Launch Configuration
- * 交付或上线时，只需修改这一份文件，全站邮箱、WhatsApp、表单收信接口与 GA4 统计会自动生效！
+/* BAGDROP. — Default Fallback Configuration
+ * 全站运行时优先读取云端 /api/site（即后台保存的数据）。
+ * 本文件仅作为接口不可用时的默认兜底值，做到“一套代码，改完后台即可换皮”。
  */
 window.SITE_CONFIG = {
   brandName: "BAGDROP.",
-  domain: "https://example-packaging.com",
+  domain: "https://packfactorydesign01.tellmecarter.workers.dev",
   email: "tellmecarter@gmail.com",
   whatsappNumber: "8613800000000",
 
-  // 1) 真实询盘表单接口（当前使用 FormSubmit 免注册接口，支持直接收 Logo 附件！）
-  //    第一次提交测试询盘后，请去收件箱点击 Activate Form 激活，之后每条询盘自动直达邮箱。
-  formEndpoint: "https://formsubmit.co/ajax/tellmecarter@gmail.com",
+  // 询盘接口已切换为原生 Cloudflare Worker `/api/inquiries`（内置蜜罐 + Turnstile + 企微/飞书/钉钉群通知 + Resend 免费邮件）
+  inquiryApi: "/api/inquiries",
 
-  // 2) Google Analytics 4 衡量 ID（格式如 "G-XXXXXXXXXX"），留空则不加载统计脚本
+  // Cloudflare Turnstile 公钥（可选，也可以直接在后台「页面与工厂」面板填入）
+  turnstileSiteKey: "",
+
+  // Google Analytics 4 衡量 ID
   gaMeasurementId: "G-M83R4MMQC0"
 };

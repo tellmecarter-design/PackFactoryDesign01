@@ -1,5 +1,5 @@
-/* BAGDROP. — Dynamic News & Case Studies Renderer
- * Reads data/news.json (and respects local admin preview overrides in localStorage when testing)
+/* BAGDROP. — Dynamic News & Case Studies Renderer + Live Article SEO/GEO Schema
+ * Priority: Cloudflare KV `/api/news` → static `data/news.json` → local preview override
  */
 (function () {
   const NEWS_OVERRIDE_KEY = "bagdrop_news_override_v1";
@@ -10,15 +10,24 @@
 
   async function loadArticles() {
     try {
+      const r = await fetch("/api/news", { cache: "no-cache" });
+      if (r.ok) {
+        const data = await r.json();
+        if (Array.isArray(data) && data.length) return data;
+      }
+    } catch {}
+    try {
       const override = localStorage.getItem(NEWS_OVERRIDE_KEY);
       if (override) {
         const parsed = JSON.parse(override);
         if (Array.isArray(parsed) && parsed.length) return parsed;
       }
     } catch {}
-    const res = await fetch("data/news.json?v=2", { cache: "no-cache" });
-    if (!res.ok) return [];
-    return res.json();
+    try {
+      const res = await fetch("data/news.json?v=3", { cache: "no-cache" });
+      if (res.ok) return await res.json();
+    } catch {}
+    return [];
   }
 
   function escapeHtml(s) {
@@ -27,6 +36,50 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function injectArticleSeo(item, title, summary) {
+    const origin = window.location.origin;
+    const canonicalUrl = `${origin}/post.html?slug=${encodeURIComponent(item.slug)}`;
+    const imgUrl = item.image && /^https?:\/\//i.test(item.image)
+      ? item.image
+      : `${origin}/${String(item.image || "assets/tyvek-tote.jpg").replace(/^\/+/, "")}`;
+
+    document.title = `${title} — BAGDROP.`;
+
+    let desc = document.querySelector('meta[name="description"]');
+    if (!desc) {
+      desc = document.createElement("meta");
+      desc.name = "description";
+      document.head.appendChild(desc);
+    }
+    desc.content = summary || title;
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = canonicalUrl;
+
+    const oldLd = document.getElementById("article-jsonld");
+    if (oldLd) oldLd.remove();
+    const ld = document.createElement("script");
+    ld.id = "article-jsonld";
+    ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: item.title || title,
+      description: item.summary || summary,
+      image: [imgUrl],
+      datePublished: item.date || new Date().toISOString().slice(0, 10),
+      author: { "@type": "Organization", name: "BAGDROP." },
+      publisher: { "@type": "Organization", name: "BAGDROP." },
+      mainEntityOfPage: canonicalUrl
+    });
+    document.head.appendChild(ld);
   }
 
   function cardHtml(item) {
@@ -44,7 +97,7 @@
         </div>
         <div class="print-media">
           <a href="post.html?slug=${encodeURIComponent(item.slug)}" style="display:block; width:100%; height:100%;">
-            <img src="${escapeHtml(img)}" alt="${escapeHtml(title)}" />
+            <img src="${escapeHtml(img)}" alt="${escapeHtml(title)}" loading="lazy" />
           </a>
         </div>
         <div class="product-card-body">
@@ -74,7 +127,7 @@
       const zh = isZh();
       listGrid.innerHTML = articles.length
         ? articles.map(cardHtml).join("")
-        : `<p style="font-weight:700;">${zh ? "暂无动态，去后台发布第一篇资讯吧！" : "No posts yet."}</p>`;
+        : `<p style="font-weight:700;">${zh ? "暂无动态。" : "No posts yet."}</p>`;
     }
 
     if (postBox) {
@@ -88,6 +141,7 @@
       const zh = isZh();
       const cat = zh ? (item.categoryZh || item.category) : item.category;
       const title = zh ? (item.titleZh || item.title) : item.title;
+      const summary = zh ? (item.summaryZh || item.summary) : item.summary;
       const body = zh ? (item.bodyZh || item.body) : item.body;
       const backLabel = zh ? "← 返回资讯中心" : "← Back to News";
       const ctaLabel = zh ? "去获取同款报价 →" : "Get Quote for This Bag →";
@@ -98,7 +152,7 @@
 
       const crumb = document.getElementById("post-crumb");
       if (crumb) crumb.textContent = title;
-      document.title = `${title} — BAGDROP.`;
+      injectArticleSeo(item, title, summary);
 
       postBox.innerHTML = `
         <div style="margin-bottom:18px; display:flex; flex-wrap:wrap; align-items:center; gap:10px;">

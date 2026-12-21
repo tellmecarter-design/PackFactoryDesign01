@@ -4,18 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BAGDROP. — Factory-Direct Custom Tyvek Tote Bags, PVC Cosmetic Bags &amp; Canvas Drawstring Pouches</title>
+  <link rel="canonical" href="https://packfactorydesign01.tellmecarter.workers.dev/" />
   <meta name="description" content="Direct-from-floor custom packaging &amp; printing. DuPont Tyvek tote bags from $0.85/pc, clear PVC cosmetic bags from $0.48/pc, and cotton canvas drawstring pouches from $0.42/pc. MOQ 1 pc blank sample or bulk wholesale." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "BAGDROP.",
-    "url": "https://example-packaging.com",
+    "url": "https://packfactorydesign01.tellmecarter.workers.dev",
     "email": "tellmecarter@gmail.com",
     "description": "Factory-direct custom DuPont Tyvek tote bags, clear PVC cosmetic bags, and cotton canvas drawstring pouches."
   }
@@ -148,7 +146,7 @@
           <button class="brut-btn brut-btn-yellow" data-open-modal="sample">Get 3-Bag Sample Kit ($9.90)</button>
         </div>
 
-        <div class="products-grid">
+        <div class="products-grid" id="home-products-grid">
           <!-- Tyvek Tote (Featured) -->
           <article class="product-card featured">
             <div class="product-card-topbar featured-bar">
@@ -659,6 +657,11 @@
         <label class="field-label" for="f-notes">Printing / Size / Target Date</label>
         <textarea class="textarea" id="f-notes" placeholder="e.g., 1-color logo on both sides, ship to Los Angeles, need delivery in 3 weeks..."></textarea>
       </div>
+      <div style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
+        <label for="f-website">Website</label>
+        <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+      <div id="turnstile-slot"></div>
       <button type="submit" class="brut-btn brut-btn-dark" style="width:100%;" id="modal-submit-btn">Send RFQ &amp; Get 2-Hour Quote →</button>
       <div id="modal-success" style="display:none; background:var(--yellow); border:2px solid var(--ink); padding:12px; font-weight:700; font-size:0.86rem;"></div>
     </form>
@@ -667,9 +670,9 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js"></script>
-  <script src="app.js?v=2"></script>
-  <script src="i18n.js?v=2"></script>
-  <script src="news.js?v=1"></script>
+  <script src="config.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+  <script src="i18n.js?v=3"></script>
+  <script src="news.js?v=3"></script>
 </body>
 </html>

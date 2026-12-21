@@ -2,3 +2,6 @@
 Thumbs.db
 *.log
 node_modules/
+账号和网站存储.txt
+*账号*.txt
+*密码*.txt
